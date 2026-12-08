@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111522">
+<title>Kare İzi | Satranç bakış analizi</title>
+<meta name="description" content="Bir satranç partisini bakış izleri, kare yoğunluğu ve hamle adaylarıyla incele.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><span aria-hidden="true">♞</span> Kare İzi</a><span class="top-label">Satranç Bakış Analizi</span></header>
+<main>
+<section class="intro">
+  <div><h1>Analiz masası</h1></div>
+  <nav class="modes" aria-label="Analiz türü"><button id="demoMode" aria-pressed="true">Örnek tekrar</button><button id="uploadMode" aria-pressed="false">Kendi videon</button></nav>
+</section>
+<div class="workspace">
+<section class="card broadcast"><h2>Canlı yayın</h2><button id="recent">Sindarov – Gukesh · 7 Aralık kaydı</button><button id="leaveReview">Kaydı kapat</button><form id="liveForm"><label>YouTube yayın bağlantısı<input id="liveUrl" type="url" required placeholder="https://www.youtube.com/watch?v=…"></label><button>Yayına bağlan</button></form><p role="status" id="liveStatus">Tek maç kameralı yayın veya kayıt seç.</p><div style="position:relative"><video id="feed" muted playsinline hidden></video><canvas id="features" style="pointer-events:none;position:absolute;inset:0;width:100%;height:100%"></canvas></div><p id="measure"></p><label class="file">Maç kamerası kaydıyla dene<input type="file" accept="video/*" id="matchFile"></label><section id="tracking" hidden><p>Her oyuncuyu bir kez tanıt. Renk düğmesini seçip yayındaki yüzüne tıkla. Oyuncular farklı anlarda görünebilir.</p><div id="roles"><input aria-label="Beyaz oyuncunun adı" placeholder="Beyaz oyuncu" id="name0"><button id="ref0">Beyazı tanıt</button><input aria-label="Siyah oyuncunun adı" placeholder="Siyah oyuncu" id="name1"><button id="ref1">Siyahı tanıt</button></div><div class="cams"><figure><canvas id="cam0" width="240" height="240"></canvas><figcaption>Beyaz</figcaption></figure><figure><canvas id="cam1" width="240" height="240"></canvas><figcaption>Siyah</figcaption></figure></div><button id="regions">Takibi sıfırla</button><button id="disconnect">Yayını kapat</button><p>Bir oyuncu için baktığı kareyi bildiğin anda görüntüyü dondur ve tahtada o kareyi seç. Tahtaya yayılmış beş farklı örnek gerekir.</p><button id="sample0">Beyaz için örnek al</button><button id="sample1">Siyah için örnek al</button><p id="trackingStatus" role="status"></p></section></section>
+<section class="board-panel" aria-label="Satranç tahtası ve tekrar">
+  <div class="panel-header"><div><h2 id="gameName">Opera Partisi</h2><p id="players">Paul Morphy · Brunswick Dükü ve Kont Isouard</p></div><button id="flip" class="outline">Tahtayı çevir</button></div>
+  <div class="board-wrap"><div id="board" class="board" role="img" aria-label="Satranç tahtası"></div><svg id="overlay" viewBox="0 0 800 800" aria-hidden="true"></svg></div>
+  <div class="transport">
+    <button id="prev" aria-label="Önceki hamle">‹</button>
+    <button id="play">Oynat</button>
+    <button id="next" aria-label="Sonraki hamle">›</button>
+    <input id="timeline" type="range" min="0" max="33" value="13" aria-label="Tekrarda ilerle">
+    <output id="position"></output>
+  </div>
+</section>
+<aside>
+  <section id="custom" class="card" hidden>
+    <h2>Video ve parti</h2>
+    <p>Tek oyuncunun gözleri yakından görünen sabit kamera kaydını seç. Video cihazında işlenir.</p>
+    <label class="file">Video seç<input id="videoFile" type="file" accept="video/*"></label>
+    <video id="video" playsinline controls hidden></video>
+    <details><summary>PGN yükle</summary><textarea id="pgn" aria-label="PGN metni" rows="4" placeholder="PGN metnini yapıştır"></textarea><button id="loadPgn">Partiyi yükle</button></details>
+    <button id="calibrate" disabled>Bakışı kalibre et</button>
+    <div class="sync"><button id="mark" disabled>Hamle zamanını işaretle</button> <span id="syncTotal"></span></div><p id="cameraStatus" role="status">Önce bir video seç.</p>
+  </section>
+  <section class="card analytics">
+    <div class="section-heading"><h2>Bakış izleri</h2><span class="badge" id="dataType">Simülasyon</span></div>
+    <div id="toggles" class="legend"><label><input type="checkbox" id="whiteTrace" checked> <i></i><span id="traceLabel">Beyaz</span></label><label id="blackLegend"><input type="checkbox" id="blackTrace" checked> <i></i>Siyah</label><label><input type="checkbox" id="heat" checked> Isı haritası</label></div>
+    <div id="attention" class="attention"></div>
+    <p id="dataNote">Bu örnekteki göz izleri sentetik, hamleler 1858’deki Opera Partisi’nden.</p>
+  </section>
+  <section class="card analytics">
+    <div class="section-heading"><h2>Hamle adayları</h2><span class="badge">Yerel motor</span></div>
+    <p id="prediction" role="status"></p><div id="engine" aria-live="polite"></div>
+  </section>
+  <section class="card moves"><h2>Hamleler</h2><div id="moves" class="move-grid"></div></section>
+</aside>
+</div>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
+
